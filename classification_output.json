@@ -1,0 +1,72 @@
+{
+  "results": [
+    {
+      "test_name": "Hemoglobin",
+      "value": 15.0,
+      "unit": "g/dL",
+      "range": "13-17",
+      "category": "Normal"
+    },
+    {
+      "test_name": "Total Leucocyte Count",
+      "value": 5000.0,
+      "unit": "/cumm",
+      "range": "4000-10000",
+      "category": "Normal"
+    },
+    {
+      "test_name": "Neutrophils",
+      "value": 50.0,
+      "unit": "%",
+      "range": "40-80.",
+      "category": "Normal"
+    },
+    {
+      "test_name": "Lymphocytes",
+      "value": 40.0,
+      "unit": "%",
+      "range": "20-40",
+      "category": "Normal"
+    },
+    {
+      "test_name": "Eosinophils",
+      "value": 1.0,
+      "unit": "%",
+      "range": "1-6",
+      "category": "Normal"
+    },
+    {
+      "test_name": "Monocytes",
+      "value": 9.0,
+      "unit": "%",
+      "range": "2-10",
+      "category": "Normal"
+    },
+    {
+      "test_name": "RBC Count",
+      "value": 5.0,
+      "unit": "million/\u00b5L",
+      "range": "45-55",
+      "category": "Low"
+    },
+    {
+      "test_name": "RDW",
+      "value": 40.0,
+      "unit": "%",
+      "range": "39-46",
+      "category": "Normal"
+    },
+    {
+      "test_name": "Platelet Count",
+      "value": 300000.0,
+      "unit": "/cumm",
+      "range": "150000-410000",
+      "category": "Normal"
+    }
+  ],
+  "statistics": {
+    "total": 9,
+    "normal": 8,
+    "abnormal": 1
+  }
+}

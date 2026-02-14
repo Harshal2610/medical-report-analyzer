@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Report Analyzer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <svg width="50" height="50" viewBox="0 0 50 50">
+                    <rect x="10" y="5" width="8" height="40" fill="#667eea" rx="2"/>
+                    <rect x="5" y="18" width="18" height="8" fill="#667eea" rx="2"/>
+                    <circle cx="35" cy="25" r="12" fill="none" stroke="#764ba2" stroke-width="3"/>
+                    <path d="M 35 18 L 35 32 M 28 25 L 42 25" stroke="#764ba2" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+                <h1>Medical Report Analyzer</h1>
+            </div>
+            <p class="subtitle">AI-Powered Blood Report Analysis</p>
+        </header>
+
+        <!-- Upload Section -->
+        <section class="upload-section" id="uploadSection">
+            <div class="upload-card">
+                <div class="upload-icon">
+                    <svg width="80" height="80" viewBox="0 0 80 80">
+                        <circle cx="40" cy="40" r="35" fill="none" stroke="#667eea" stroke-width="3" stroke-dasharray="5,5"/>
+                        <path d="M 40 25 L 40 50 M 30 35 L 40 25 L 50 35" stroke="#667eea" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                        <rect x="25" y="52" width="30" height="3" fill="#667eea" rx="1.5"/>
+                    </svg>
+                </div>
+                <h2>Upload Your Blood Report</h2>
+                <p>Supported formats: PNG, JPG, JPEG (Max 16MB)</p>
+                
+                <input type="file" id="fileInput" accept="image/png, image/jpeg, image/jpg" hidden>
+                <button class="upload-btn" onclick="document.getElementById('fileInput').click()">
+                    Choose File
+                </button>
+                
+                <div id="filePreview" class="file-preview" style="display: none;">
+                    <img id="previewImage" alt="Preview">
+                    <p id="fileName"></p>
+                    <button class="analyze-btn" id="analyzeBtn">Analyze Report</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading Indicator -->
+        <div id="loadingIndicator" class="loading-indicator" style="display: none;">
+            <div class="spinner"></div>
+            <p>Analyzing your report...</p>
+            <small>This may take a few seconds</small>
+        </div>
+
+        <!-- Results Section -->
+        <section class="results-section" id="resultsSection" style="display: none;">
+            <!-- Statistics Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <svg width="30" height="30" viewBox="0 0 30 30">
+                            <rect x="5" y="10" width="20" height="15" fill="none" stroke="currentColor" stroke-width="2" rx="2"/>
+                            <path d="M 10 5 L 10 10 M 20 5 L 20 10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="totalTests">0</h3>
+                        <p>Total Tests</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <svg width="30" height="30" viewBox="0 0 30 30">
+                            <circle cx="15" cy="15" r="12" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <path d="M 10 15 L 13 18 L 20 11" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="normalTests">0</h3>
+                        <p>Normal</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon red">
+                        <svg width="30" height="30" viewBox="0 0 30 30">
+                            <circle cx="15" cy="15" r="12" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <path d="M 15 9 L 15 16 M 15 19 L 15 21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="abnormalTests">0</h3>
+                        <p>Abnormal</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Test Results Table -->
+            <div class="results-card">
+                <h2>Detailed Analysis</h2>
+                <div class="table-container">
+                    <table id="resultsTable">
+                        <thead>
+                            <tr>
+                                <th>Test Name</th>
+                                <th>Value</th>
+                                <th>Normal Range</th>
+                                <th>Status</th>
+                                <th>Details</th>
+                            </tr>
+                        </thead>
+                        <tbody id="resultsBody">
+                            <!-- Results will be inserted here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="secondary-btn" onclick="resetAnalysis()">Analyze Another Report</button>
+                <button class="primary-btn" onclick="downloadReport()">Download Report</button>
+            </div>
+        </section>
+
+        <!-- Error Message -->
+        <div id="errorMessage" class="error-message" style="display: none;">
+            <span id="errorText"></span>
+            <button onclick="closeError()">×</button>
+        </div>
+    </div>
+
+    <!-- Modal for Test Details -->
+    <div id="detailsModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTestName"></h2>
+            <div class="modal-body">
+                <div class="detail-row">
+                    <strong>Value:</strong>
+                    <span id="modalValue"></span>
+                </div>
+                <div class="detail-row">
+                    <strong>Normal Range:</strong>
+                    <span id="modalRange"></span>
+                </div>
+                <div class="detail-row">
+                    <strong>Status:</strong>
+                    <span id="modalStatus"></span>
+                </div>
+                <div class="detail-section">
+                    <strong>Explanation:</strong>
+                    <p id="modalExplanation"></p>
+                </div>
+                <div class="detail-section">
+                    <strong>Recommendation:</strong>
+                    <p id="modalRecommendation"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,509 @@
+# Diagram Generation Prompts
+
+## 📐 1. System Architecture Diagram Prompt
+
+### **For AI Diagram Tools (ChatGPT, Claude, Cursor, etc.)**
+
+```
+Create a detailed system architecture diagram for a Medical Report Analyzer web application with the following specifications:
+
+ARCHITECTURE TYPE: Three-tier client-server architecture
+
+COMPONENTS:
+
+1. PRESENTATION LAYER (Frontend):
+   - Technology: React.js
+   - Port: 3000
+   - Components: 
+     * File Upload Component
+     * Results Display Component
+     * Statistics Dashboard
+     * Error Handling
+   - Communication: HTTP REST API calls to backend
+
+2. APPLICATION LAYER (Backend):
+   - Technology: Flask (Python)
+   - Port: 5001
+   - Components:
+     * API Endpoints (/api/analyze, /api/health)
+     * Request Validator
+     * File Handler
+     * Business Logic Orchestrator
+     * Response Formatter
+   - Middleware: Flask-CORS for cross-origin requests
+
+3. PROCESSING LAYER:
+   - OCR Module:
+     * Technology: Tesseract OCR, OpenCV, PIL
+     * Functions: Image preprocessing, text extraction
+     * Methods: Adaptive threshold, Otsu's threshold, CLAHE, scaling
+   
+   - NLP Module:
+     * Technology: Python regex, pandas
+     * Functions: Pattern matching, data extraction
+     * Supports: 50+ medical test types
+   
+   - Classification Module:
+     * Technology: Rule-based logic (primary), XGBoost (optional)
+     * Functions: Compare values with ranges, assign categories
+     * Output: Normal/Low/High classification
+
+4. DATA STORES:
+   - Temporary File Storage (/uploads)
+   - Trained Models (/models - optional)
+   - Test Pattern Dictionary (in-memory)
+   - Debug Images (/debug_images - optional)
+
+5. EXTERNAL SERVICES:
+   - Tesseract OCR Engine (system-level dependency)
+
+DATA FLOW:
+User → React Frontend → Flask API → OCR Processing → NLP Extraction → Classification → Results → User
+
+STYLING:
+- Use modern tech stack colors (React blue, Python yellow/blue, orange for processing)
+- Show clear directional arrows for data flow
+- Group related components in boxes
+- Include technology icons if possible
+- Show request/response flow with HTTP/REST labels
+- Indicate ports and protocols
+
+FORMAT: Professional system architecture diagram suitable for technical documentation
+```
+
+---
+
+## 📊 2. Data Flow Diagram (DFD) - Level 0 Prompt
+
+### **For AI Diagram Tools**
+
+```
+Create a Level 0 Data Flow Diagram (Context Diagram) for a Medical Report Analyzer system:
+
+EXTERNAL ENTITIES:
+1. User (person icon)
+2. Tesseract OCR Engine (external system)
+
+CENTRAL PROCESS:
+- Medical Report Analyzer System (single process, numbered 0)
+
+DATA FLOWS:
+1. User → System: "Medical Report Image (PNG/JPG/JPEG)"
+2. System → User: "Analysis Results (Test values, categories, interpretations, statistics)"
+3. System → Tesseract OCR: "Preprocessed Image"
+4. Tesseract OCR → System: "Extracted Text"
+
+STYLE:
+- Use standard DFD notation (circles for processes, rectangles for entities, arrows for data flow)
+- Label all arrows with data names
+- Keep it simple and high-level
+- Use professional colors (blue for entities, green for process)
+
+FORMAT: Context-level DFD showing system boundaries and external interactions
+```
+
+---
+
+## 📊 3. Data Flow Diagram (DFD) - Level 1 Prompt
+
+### **For AI Diagram Tools**
+
+```
+Create a Level 1 Data Flow Diagram showing detailed processes for a Medical Report Analyzer:
+
+EXTERNAL ENTITIES:
+1. User
+2. Tesseract OCR Engine
+
+PROCESSES (numbered 1.0 to 5.0):
+
+1.0 VALIDATE & UPLOAD FILE
+   Input: Medical Report Image (from User)
+   Output: Valid Image → Process 2.0
+   Output: Invalid File Error → User
+
+2.0 OCR TEXT EXTRACTION
+   Input: Valid Image (from Process 1.0)
+   Input: OCR Engine services (from Tesseract)
+   Output: Extracted Text → Process 3.0
+   Internal: Uses D1 (Temporary File Storage)
+
+3.0 NLP PATTERN MATCHING
+   Input: Extracted Text (from Process 2.0)
+   Output: Test Data (test names, values, ranges) → Process 4.0
+   Internal: Uses D3 (Test Pattern Dictionary)
+
+4.0 CLASSIFICATION & ANALYSIS
+   Input: Test Data (from Process 3.0)
+   Output: Classified Results (Normal/Low/High) → Process 5.0
+   Internal: Uses D2 (Trained Models - optional)
+
+5.0 GENERATE INTERPRETATION
+   Input: Classified Results (from Process 4.0)
+   Output: Final Analysis Results (JSON) → User
+
+DATA STORES:
+D1: Uploaded Files (temporary)
+D2: Trained Models (.pkl files)
+D3: Test Patterns (in-memory dictionary)
+D4: Debug Images (optional)
+
+STYLE:
+- Use standard DFD notation
+- Circles/rounded rectangles for processes
+- Open rectangles for external entities
+- Parallel lines for data stores
+- Arrows for data flows
+- Label all data flows
+- Number processes sequentially
+
+FORMAT: Level 1 DFD showing main system processes and data flows
+```
+
+---
+
+## 📊 4. Data Flow Diagram (DFD) - Level 2 Prompt (Detailed OCR Process)
+
+### **For AI Diagram Tools**
+
+```
+Create a Level 2 Data Flow Diagram showing the detailed breakdown of Process 2.0 (OCR Text Extraction):
+
+PARENT PROCESS: 2.0 OCR TEXT EXTRACTION
+
+SUB-PROCESSES:
+
+2.1 PREPROCESS IMAGE
+   Input: Raw Image (from Process 1.0)
+   Processing: 
+   - Convert to grayscale
+   - Apply denoising
+   - Scale image (2x)
+   Output: Preprocessed Image → Process 2.2
+
+2.2 APPLY MULTIPLE METHODS
+   Input: Preprocessed Image (from Process 2.1)
+   Methods:
+   - Adaptive Thresholding
+   - Otsu's Thresholding  
+   - CLAHE Enhancement
+   - Sharpening
+   Output: Optimized Image → Process 2.3
+
+2.3 OCR ENGINE
+   Input: Optimized Image (from Process 2.2)
+   Processing:
+   - Apply Tesseract with PSM modes (3, 4, 6)
+   - Select best result (max character count)
+   External: Tesseract OCR Engine
+   Output: Extracted Text → Process 3.0
+
+DATA STORES USED:
+D4: Debug Images (stores preprocessed versions)
+
+STYLE:
+- Use DFD Level 2 notation
+- Show sub-processes as 2.1, 2.2, 2.3
+- Include external system (Tesseract)
+- Show decision points for "best result selection"
+- Label all transformations
+
+FORMAT: Detailed Level 2 DFD for OCR processing subsystem
+```
+
+---
+
+## 📊 5. Sequence Diagram Prompt
+
+### **For AI Diagram Tools (PlantUML, Mermaid, etc.)**
+
+```
+Create a sequence diagram showing the complete user interaction flow for the Medical Report Analyzer:
+
+ACTORS/PARTICIPANTS:
+1. User
+2. React Frontend
+3. Flask API
+4. OCR Processor
+5. NLP Processor
+6. Classifier
+7. Tesseract OCR (external)
+
+SEQUENCE:
+
+1. User → React Frontend: Upload medical report image
+2. React Frontend → React Frontend: Validate file (size, type)
+3. React Frontend → Flask API: POST /api/analyze (multipart/form-data)
+4. Flask API → Flask API: Save file to /uploads
+5. Flask API → OCR Processor: process_image(filepath)
+6. OCR Processor → OCR Processor: Preprocess image (multiple methods)
+7. OCR Processor → Tesseract OCR: Extract text
+8. Tesseract OCR → OCR Processor: Return extracted text
+9. OCR Processor → Flask API: Return text string
+10. Flask API → NLP Processor: extract_test_data(text)
+11. NLP Processor → NLP Processor: Pattern matching (regex)
+12. NLP Processor → NLP Processor: Extract values & ranges
+13. NLP Processor → Flask API: Return test_data array
+14. Flask API → Classifier: classify(test_data)
+15. Classifier → Classifier: Compare with ranges
+16. Classifier → Classifier: Generate interpretations
+17. Classifier → Flask API: Return results
+18. Flask API → Flask API: Delete temporary file
+19. Flask API → React Frontend: Return JSON response
+20. React Frontend → User: Display analysis results
+
+ERROR PATHS:
+- If OCR fails → Return error to User
+- If no tests found → Return error to User
+- If file invalid → Return error immediately
+
+STYLE:
+- Use standard UML sequence diagram notation
+- Show activation boxes for processing
+- Include alt/opt blocks for error handling
+- Label HTTP methods and parameters
+- Show lifelines for all participants
+
+FORMAT: UML sequence diagram showing complete request-response cycle
+```
+
+---
+
+## 🎨 6. Component Diagram Prompt (React Frontend)
+
+### **For AI Diagram Tools**
+
+```
+Create a component diagram showing the React frontend architecture for the Medical Report Analyzer:
+
+MAIN COMPONENTS:
+
+1. App Component (Root)
+   - State: selectedFile, results, loading, error
+   - Renders: Header, FileUpload, ResultsDisplay
+
+2. FileUpload Component
+   - Props: onFileSelect, onUpload
+   - State: dragActive, fileName
+   - Functions: handleDragDrop, validateFile, uploadFile
+   - UI: Drag-drop zone, file input, upload button
+
+3. ResultsDisplay Component
+   - Props: results, statistics
+   - Renders: Statistics, TestResultsTable
+   - Conditional: Shows only if results exist
+
+4. Statistics Component
+   - Props: totalTests, normalCount, abnormalCount
+   - UI: Cards showing counts with color coding
+
+5. TestResultsTable Component
+   - Props: results (array of test objects)
+   - Columns: Test Name, Value, Unit, Range, Status, Interpretation
+   - Features: Color coding (green/yellow/red)
+
+6. ErrorBoundary Component
+   - Wraps: Entire app
+   - Handles: Runtime errors gracefully
+
+7. LoadingSpinner Component
+   - Props: isLoading
+   - UI: Animated spinner with message
+
+SERVICES:
+
+8. API Service (api.js)
+   - Functions: analyzeReport(file), checkHealth()
+   - Uses: axios for HTTP requests
+   - Base URL: http://localhost:5001
+
+UTILITIES:
+
+9. Utils (utils.js)
+   - Functions: formatValue, getStatusColor, validateFileSize
+
+STYLING:
+- Show component hierarchy with parent-child relationships
+- Indicate props flow with arrows
+- Show state management
+- Include service/utility dependencies
+
+FORMAT: React component diagram with clear relationships and data flow
+```
+
+---
+
+## 🔧 7. Deployment Diagram Prompt
+
+### **For AI Diagram Tools**
+
+```
+Create a deployment diagram showing the production deployment architecture for the Medical Report Analyzer:
+
+NODES (Servers/Environments):
+
+1. CLIENT MACHINE (Web Browser)
+   - Device: User's computer/mobile
+   - Component: React Application (JavaScript)
+   - Protocol: HTTPS
+
+2. WEB SERVER (Nginx)
+   - OS: Linux (Ubuntu/CentOS)
+   - Port: 80 (HTTP) / 443 (HTTPS)
+   - Components:
+     * Nginx (Reverse Proxy)
+     * SSL Certificate
+     * Static file serving (React build)
+   - Routes:
+     * / → React static files
+     * /api → Forward to Application Server
+
+3. APPLICATION SERVER (Python)
+   - OS: Linux
+   - Port: 5001
+   - Components:
+     * Flask Application (WSGI)
+     * Gunicorn (Application Server)
+     * Flask-CORS middleware
+   - Processes: Multiple workers
+
+4. FILE SYSTEM (Server Storage)
+   - Temporary storage: /uploads
+   - Models: /models
+   - Debug: /debug_images (optional)
+   - Cleanup: Automatic deletion after processing
+
+5. EXTERNAL SYSTEM (Tesseract OCR)
+   - Type: System package
+   - Installation: apt-get install tesseract-ocr
+   - Access: Python bindings (pytesseract)
+
+CONNECTIONS:
+1. Client → Nginx: HTTPS (Port 443)
+2. Nginx → Application Server: HTTP (Port 5001)
+3. Application Server → File System: Read/Write
+4. Application Server → Tesseract: Process invocation
+
+OPTIONAL (Future):
+- Database Server (PostgreSQL)
+- Message Queue (RabbitMQ)
+- Cloud Storage (AWS S3)
+- Load Balancer
+
+STYLE:
+- Use 3D boxes for nodes
+- Show deployment nodes clearly
+- Label communication protocols
+- Include port numbers
+- Show component instances within nodes
+
+FORMAT: UML deployment diagram for production environment
+```
+
+---
+
+## 🖼️ 8. Mermaid Diagram Code (Ready to Use)
+
+### **Copy-paste this into Mermaid Live Editor (mermaid.live)**
+
+```mermaid
+graph TB
+    subgraph "Frontend Layer"
+        A[React Application<br/>Port 3000]
+        A1[File Upload Component]
+        A2[Results Display]
+        A3[Statistics Dashboard]
+    end
+    
+    subgraph "Backend Layer"
+        B[Flask API Server<br/>Port 5001]
+        B1[API Endpoints]
+        B2[Request Validator]
+        B3[File Handler]
+    end
+    
+    subgraph "Processing Layer"
+        C1[OCR Processor<br/>Tesseract + OpenCV]
+        C2[NLP Processor<br/>Pattern Matching]
+        C3[Classification Engine<br/>Rule-based]
+    end
+    
+    subgraph "Data Storage"
+        D1[(Temporary Files<br/>/uploads)]
+        D2[(Models<br/>/models)]
+        D3[(Patterns<br/>In-memory)]
+    end
+    
+    E[User] -->|Upload Image| A
+    A -->|HTTP POST| B
+    B --> B1
+    B1 --> B2
+    B2 --> B3
+    B3 -->|Image File| C1
+    C1 -->|Extracted Text| C2
+    C2 -->|Test Data| C3
+    C3 -->|Results| B1
+    B1 -->|JSON Response| A
+    A -->|Display| E
+    
+    C1 -.->|Read/Write| D1
+    C3 -.->|Load Models| D2
+    C2 -.->|Use Patterns| D3
+    
+    C1 -->|External Call| T[Tesseract OCR<br/>System Package]
+    
+    style A fill:#61dafb,stroke:#333,stroke-width:2px
+    style B fill:#ffd43b,stroke:#333,stroke-width:2px
+    style C1 fill:#ff6b6b,stroke:#333,stroke-width:2px
+    style C2 fill:#4ecdc4,stroke:#333,stroke-width:2px
+    style C3 fill:#95e1d3,stroke:#333,stroke-width:2px
+    style T fill:#e0e0e0,stroke:#333,stroke-width:2px
+```
+
+---
+
+## 📋 9. Quick Reference: Tools to Use
+
+### **Online Diagram Tools**
+
+1. **Mermaid Live Editor** (https://mermaid.live)
+   - Use for: Quick flowcharts, sequence diagrams
+   - Paste: Mermaid code above
+
+2. **Draw.io / Diagrams.net** (https://app.diagrams.net)
+   - Use for: Professional architecture diagrams
+   - Method: Use prompts with AI or draw manually
+
+3. **Lucidchart** (https://www.lucidchart.com)
+   - Use for: DFD, system architecture
+   - Method: Use templates or AI assistant
+
+4. **PlantUML** (https://www.plantuml.com/plantuml)
+   - Use for: Sequence diagrams, component diagrams
+   - Method: Text-based diagramming
+
+5. **Excalidraw** (https://excalidraw.com)
+   - Use for: Hand-drawn style diagrams
+   - Method: Manual drawing with AI prompts as guide
+
+6. **ChatGPT / Claude with Code Interpreter**
+   - Use for: Generate diagrams programmatically
+   - Method: Paste prompts directly
+
+---
+
+## 💡 Usage Instructions
+
+1. **Choose your tool** from the list above
+2. **Copy the relevant prompt** for the diagram type you need
+3. **Paste into the tool** (AI chat or diagram editor)
+4. **Refine** the output based on your specific needs
+5. **Export** as PNG, SVG, or PDF
+
+For best results with AI tools like ChatGPT/Claude:
+- Start with "Create a [diagram type] for..." 
+- Include the full prompt
+- Ask for refinements if needed
+- Request specific diagram notation (UML, DFD, etc.)
+
+---
